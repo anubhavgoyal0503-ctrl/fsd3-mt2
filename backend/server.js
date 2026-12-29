@@ -1,4 +1,8 @@
+
 require("dotenv").config();
+
+console.log("MONGO_URI loaded:", !!process.env.MONGO_URI);
+
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
@@ -14,6 +18,7 @@ app.use(express.json());
 app.get("/api/health", (_req, res) => {
   res.status(200).json({ status: "ok" });
 });
+
 app.use("/api/items", itemRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 
@@ -29,6 +34,9 @@ app.use((error, _req, res, _next) => {
 const startServer = async () => {
   try {
     await connectDB();
+
+    console.log("MongoDB Connected Successfully!");
+
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });
